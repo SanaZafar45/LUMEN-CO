@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LUMEN & CO. — 3D E-Commerce Store</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="style.css">
+<script type="module" src="script.js"></script>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div><div class="loader-mark">◈</div><div class="loader-bar"><span></span></div></div></div>
+
+<!-- CURSOR -->
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- 3D -->
+<canvas id="bg"></canvas>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#home" class="logo"><i>◈</i> LUMEN &amp; CO.</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#shop" data-nav="shop">Shop</a>
+    <a href="#gallery" data-nav="gallery">Gallery</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </div>
+  <div class="nav-right">
+    <button class="cart-btn" data-action="open-cart">🛒 Cart <span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="burger" id="burger">☰</button>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<main id="view"></main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <div class="logo"><i>◈</i> LUMEN &amp; CO.</div>
+      <p>Independent store for well-made everyday objects — apparel, tech, accessories, home and beauty.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Shop</h4>
+      <a href="#shop">All products</a>
+      <a href="#category/apparel">Apparel</a>
+      <a href="#category/footwear">Footwear</a>
+      <a href="#category/tech">Tech</a>
+      <a href="#category/accessories">Accessories</a>
+      <a href="#category/home">Home</a>
+      <a href="#category/beauty">Beauty</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="#about">About us</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      <a href="#cart">Cart</a>
+      <a href="#checkout">Checkout</a>
+    </div>
+    <div class="foot-col">
+      <h4>Help</h4>
+      <a href="#contact">Shipping</a>
+      <a href="#contact">Returns</a>
+      <a href="#contact">Size guide</a>
+      <a href="#contact">FAQ</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div>© 2026 LUMEN &amp; CO. — Built with Three.js</div>
+    <div>Free shipping over $75 · 30-day returns</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <header>
+    <h3>Your Cart</h3>
+    <button class="close-cart" data-action="close-cart">✕</button>
+  </header>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty.<br>Add something shiny ✨</div>
+  </div>
+  <footer>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+    <button class="btn btn-primary w-full" data-action="go-checkout">Checkout →</button>
+    <div class="drawer-links">
+      <a href="#cart" data-action="close-cart">View cart</a>
+      <a href="#shop" data-action="close-cart">Continue shopping</a>
+    </div>
+  </footer>
+</aside>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" data-action="close-lightbox">✕</button>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Added to cart</div>
+
+</body>
+</html>
